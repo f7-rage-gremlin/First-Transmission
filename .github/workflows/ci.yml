@@ -1,0 +1,27 @@
+name: Project checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Set up Node for development checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check site/js/config.js
+          node --check site/js/puzzle.js
+          node --check site/js/curves.js
+          node --check site/js/main.js
+      - name: Run dependency-free tests
+        run: node --test tests/*.test.js

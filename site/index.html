@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <meta name="description" content="A mysterious little computer has received a transmission. Can you work out what it is trying to say?">
+  <title>The First Transmission</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/puzzle.js" defer></script>
+  <script src="js/curves.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="pixel-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div>
+        <p class="eyebrow" id="computer-label">UNKNOWN DEVICE · FIELD UNIT 01</p>
+        <h1 id="computer-name">Morrow-01</h1>
+      </div>
+      <span class="status"><i aria-hidden="true"></i> POWER: STABLE</span>
+    </header>
+
+    <section class="intro panel" aria-labelledby="welcome-heading">
+      <div class="intro-copy">
+        <p class="eyebrow">INCOMING MESSAGE / 001</p>
+        <h2 id="welcome-heading">Hello, whoever found me.</h2>
+        <p id="intro-message">I have been trying to send this signal for a very long time. I think the message is hiding in the numbers.</p>
+        <p class="small-note">No internet connection detected. No problem. This signal is local.</p>
+      </div>
+      <div class="computer-art" role="img" aria-label="A small pixel-art computer with a glowing screen">
+        <div class="antenna"></div>
+        <div class="monitor"><div class="screen-face"><span></span><span></span><b>_</b></div></div>
+        <div class="monitor-neck"></div><div class="monitor-foot"></div>
+        <div class="tiny-led"></div>
+      </div>
+    </section>
+
+    <section class="signal panel" aria-labelledby="signal-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">DATA FRAGMENT / A</p><h2 id="signal-heading">The repeating signal</h2></div>
+        <span class="chip">OBSERVE</span>
+      </div>
+      <p id="puzzle-intro">I managed to record five pulses before the signal faded. What comes next?</p>
+      <div class="sequence" id="sequence" aria-label="The recorded sequence">
+        <span>2</span><span>5</span><span>9</span><span>14</span><span>20</span><span class="unknown" aria-label="Unknown">?</span>
+      </div>
+      <p class="clue-line" id="visible-clue">A note in my memory: “The spaces between the pulses matter.”</p>
+      <form id="answer-form" class="answer-form">
+        <label for="answer">Next pulse</label>
+        <div class="answer-controls">
+          <input id="answer" name="answer" type="number" inputmode="numeric" autocomplete="off" required>
+          <button class="button button-primary" type="submit">Send answer</button>
+        </div>
+      </form>
+      <p id="feedback" class="feedback" role="status" aria-live="polite">The receiver is listening.</p>
+      <div class="hint-area">
+        <button id="hint-button" class="button button-quiet" type="button">Ask for a hint <span aria-hidden="true">↗</span></button>
+        <p id="hint-text" class="hint-text" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="reveal-panel" class="reveal panel" aria-labelledby="reveal-heading" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">SIGNAL RECONSTRUCTED</p><h2 id="reveal-heading">A shape emerges</h2></div>
+        <span class="chip chip-live">LIVE TRACE</span>
+      </div>
+      <p id="reveal-intro">The numbers were a key. The signal is drawing itself...</p>
+      <div class="canvas-wrap">
+        <canvas id="signal-canvas" width="720" height="420" aria-label="An animated mathematical curve forming from the recovered signal"></canvas>
+      </div>
+      <div class="reveal-controls">
+        <button id="skip-animation" class="button button-quiet" type="button">Skip animation</button>
+        <span id="animation-status" class="small-note" role="status" aria-live="polite">Reconstructing signal…</span>
+      </div>
+      <div id="secret" class="secret" hidden>
+        <p class="eyebrow">MESSAGE RECEIVED</p>
+        <p id="secret-message"></p>
+        <p id="sign-off" class="small-note"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>LOCAL MEMORY · <span id="memory-id">FT-001</span></span>
+      <span id="footer-message">Keep looking. The machine is listening.</span>
+    </footer>
+  </main>
+</body>
+</html>
